@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Light Control</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 100px; }
+    button { font-size: 20px; padding: 10px 20px; margin: 10px; border-radius: 10px; }
+    .on { background: green; color: white; }
+    .off { background: red; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Arduino Light Control</h1>
+  <button class="on" onclick="controlLight('on')">ON</button>
+  <button class="off" onclick="controlLight('off')">OFF</button>
+
+  <p id="status"></p>
+
+  <script>
+    async function controlLight(action) {
+      let response = await fetch(`http://192.168.1.2:8000/${action}`);
+      let data = await response.json();
+      document.getElementById("status").innerText = data.status;
+    }
+  </script>
+</body>
+</html>
